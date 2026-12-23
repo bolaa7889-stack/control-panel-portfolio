@@ -1,0 +1,62 @@
+[
+  {
+    "category": "fire",
+    "categoryLabel": "طلمبات الإطفاء",
+    "code": "FP-SYS",
+    "title": "لوحات تحكم طلمبات إطفاء (كهرباء + ديزل + جوكي)",
+    "dims": "مقاسات متعددة",
+    "rating": "حسب التصميم",
+    "image": "images/fire-pump.jpg",
+    "specs": "تشغيل يدوي/أوتوماتيكي، عدادات ديجيتال، قواطع حماية، ولمبات بيان وإنذار كاملة."
+  },
+  {
+    "category": "power",
+    "categoryLabel": "التوزيع والـ ATS",
+    "code": "MDB-CU",
+    "title": "لوحة توزيع رئيسية ببارات نحاس معزولة",
+    "dims": "100×80 سم",
+    "rating": "400A - 630A",
+    "image": "images/main-panel.jpg",
+    "specs": "توزيع أحمال متوازن، بارات نحاس ألوان الفازات، قواطع حماية أصلية، وتقفيل داخلي محكم."
+  },
+  {
+    "category": "control",
+    "categoryLabel": "التحكم الآلي",
+    "code": "PUMP-24H",
+    "title": "لوحة تبادل طلمبتين مياه (24 ساعة)",
+    "dims": "50×40 سم",
+    "rating": "2 Pumps Auto",
+    "image": "images/water-pumps.jpg",
+    "specs": "تبادل زمني أوتوماتيكي لطلمبتين، حماية أوفرلود مستقلة، سلكتور يدوي/أوتوماتيك، ومفاتيح تشغيل."
+  },
+  {
+    "category": "control",
+    "categoryLabel": "التحكم الآلي",
+    "code": "LVL-CTRL",
+    "title": "لوحة تحكم في منسوب المياه والخزانات",
+    "dims": "40×30 سم",
+    "rating": "Level Control",
+    "image": "images/level-control.jpg",
+    "specs": "تحكم أوتوماتيكي في التشغيل والإيقاف حسب منسوب الخزان مع حماية كاملة للمضخة ولمبات بيان."
+  },
+  {
+    "category": "power",
+    "categoryLabel": "التوزيع والـ ATS",
+    "code": "ATS-400A",
+    "title": "لوحة تحويل أوتوماتيكي ATS 400A",
+    "dims": "100×80 سم",
+    "rating": "400A",
+    "image": "",
+    "specs": "ربط تلقائي بين الشبكة والمولد، حماية جهد وتتابع فاز، بارات نحاس وترقيم كامل."
+  },
+  {
+    "category": "control",
+    "categoryLabel": "التحكم الآلي",
+    "code": "HVAC-DR",
+    "title": "لوحة تحكم وتبادل تكييفات غرف البيانات (Data Room)",
+    "dims": "50×40 سم",
+    "rating": "Dual AC",
+    "image": "",
+    "specs": "تبادل زمني أوتوماتيكي بين جهازي تكييف مع تشغيل الطوارئ عند ارتفاع الحرارة."
+  }
+]

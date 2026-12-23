@@ -540,7 +540,24 @@
             });
         });
 
-        renderProjects();
+       async function loadProjects() {
+            renderProjects();
+            try {
+                const res = await fetch('projects.json?v=' + Date.now(), { cache: 'no-store' });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (Array.isArray(data) && data.length) {
+                    projects.length = 0;
+                    projects.push(...data);
+                    const activeFilter = document.querySelector('.filter-btn.bg-brand-red')?.dataset.filter || 'all';
+                    renderProjects(activeFilter);
+                }
+            } catch {
+                // الاحتفاظ بالقائمة الافتراضية في حال تعذر قراءة projects.json
+            }
+        }
+
+        loadProjects();
     </script>
 </body>
 </html>

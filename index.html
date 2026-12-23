@@ -440,23 +440,47 @@
         const grid = document.getElementById('projects-grid');
         const buttons = document.querySelectorAll('.filter-btn');
 
+      const cardImgIndex = {};
+        function swapCardImg(idx, dir) {
+            const p = projects[idx];
+            if (!p) return;
+            const imgs = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : []);
+            if (imgs.length < 2) return;
+            const cur = cardImgIndex[idx] || 0;
+            const next = (cur + dir + imgs.length) % imgs.length;
+            cardImgIndex[idx] = next;
+            const el = document.getElementById(`card-img-${idx}`);
+            if (el) el.src = imgs[next];
+            const counter = document.getElementById(`card-counter-${idx}`);
+            if (counter) counter.textContent = `${next + 1}/${imgs.length}`;
+        }
+
         function renderProjects(filter = 'all') {
             const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
-            grid.innerHTML = filtered.map(p => `
+            grid.innerHTML = filtered.map((p, idx) => {
+                const imgs = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : []);
+                const currentImg = imgs[0] || '';
+                const hasMulti = imgs.length > 1;
+                return `
                 <div class="bg-brand-panel rounded-2xl border border-slate-800 overflow-hidden flex flex-col hover:border-slate-600 transition">
-                    <div class="h-64 bg-slate-950 flex items-center justify-center overflow-hidden relative ${p.image ? 'cursor-pointer group' : ''}"
-                         ${p.image ? `onclick="openLightbox('${p.image}', '${p.title}')"` : ''}>
-                        ${p.image
-                            ? `<img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">`
+                    <div class="h-64 bg-slate-950 flex items-center justify-center overflow-hidden relative ${currentImg ? 'cursor-pointer group' : ''}"
+                         ${currentImg ? `onclick="openLightbox(document.getElementById('card-img-${idx}')?.src || '${currentImg}', '${p.title}')"` : ''}>
+                        ${currentImg
+                            ? `<img id="card-img-${idx}" src="${currentImg}" alt="${p.title}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">`
                             : ''
                         }
-                        <div class="text-slate-400 text-center p-4 flex-col items-center justify-center" style="${p.image ? 'display:none;' : 'display:flex;'}">
+                        <div class="text-slate-400 text-center p-4 flex-col items-center justify-center" style="${currentImg ? 'display:none;' : 'display:flex;'}">
                             <i class="fa-solid fa-bolt text-3xl text-brand-red mb-2"></i>
                             <div class="text-xs font-mono">${p.code} • ${p.dims}</div>
                         </div>
                         <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950/90 border border-slate-700 text-white text-xs font-bold">${p.categoryLabel}</span>
                         <span class="absolute top-3 left-3 px-2 py-0.5 rounded bg-slate-950/85 text-sky-300 font-mono text-[11px]">${p.code}</span>
-                        ${p.image ? `<span class="absolute bottom-3 left-3 px-2 py-1 rounded-lg bg-slate-950/85 text-white text-[11px]"><i class="fa-solid fa-magnifying-glass-plus ml-1"></i>تكبير</span>` : ''}
+                        ${hasMulti ? `
+                            <button type="button" onclick="event.stopPropagation(); swapCardImg(${idx}, -1)" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/85 text-white text-xs font-bold">›</button>
+                            <button type="button" onclick="event.stopPropagation(); swapCardImg(${idx}, 1)" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/85 text-white text-xs font-bold">‹</button>
+                            <span id="card-counter-${idx}" class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-slate-950/85 text-white font-mono text-[11px]">1/${imgs.length}</span>
+                        ` : ''}
+                        ${currentImg ? `<span class="absolute bottom-3 left-3 px-2 py-1 rounded-lg bg-slate-950/85 text-white text-[11px]"><i class="fa-solid fa-magnifying-glass-plus ml-1"></i>تكبير</span>` : ''}
                     </div>
                     <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
                         <div>
@@ -470,7 +494,8 @@
                         </div>
                     </div>
                 </div>
-            `).join('');
+            `;
+            }).join('');
         }
 
         function prefillQuote(title, dims, rating) {

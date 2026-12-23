@@ -3,381 +3,308 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>شركة كنترول بانل لتصنيع لوحات التحكم | Control Panel - CB</title>
+    <title>شركة كنترول بانل لتصنيع لوحات التحكم | Control Panel</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                        sans: ['Cairo', 'sans-serif'],
                         en: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
                         brand: {
-                            navy: '#0B1120',
-                            slate: '#0F172A',
-                            card: '#1E293B',
-                            red: '#DC2626',
-                            redDark: '#B91C1C',
-                            silver: '#E2E8F0',
-                            steel: '#64748B'
+                            red: '#E11D48',
+                            dark: '#0B1120',
+                            slate: '#1E293B',
                         }
                     }
                 }
             }
         }
     </script>
-
-    <style>
-        .blueprint-bg {
-            background-color: #0B1120;
-            background-image:
-                linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-                linear-gradient(rgba(220, 38, 38, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(220, 38, 38, 0.04) 1px, transparent 1px);
-            background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
-        }
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #0F172A; }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #DC2626; }
-
-        @media print {
-            body { background: #ffffff !important; color: #0f172a !important; }
-            .no-print { display: none !important; }
-            header { position: static !important; background: #0F172A !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .blueprint-bg, footer { background: #0F172A !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            section { page-break-inside: avoid; padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
-        }
-    </style>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-brand-red selection:text-white">
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
 
-    <!-- Top Quick Contact Strip -->
-    <div class="bg-brand-navy border-b border-slate-800 text-slate-300 text-xs sm:text-sm py-2 px-4 no-print">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-4 flex-wrap">
-                <span class="flex items-center gap-1.5 text-slate-300">
-                    <i class="fa-solid fa-location-dot text-brand-red"></i>
-                    <span>الوراق - ترعة السواحل</span>
-                </span>
-                <a href="mailto:Controlpanel.eg@gmail.com" class="hidden sm:flex items-center gap-1.5 hover:text-white transition font-en">
-                    <i class="fa-solid fa-envelope text-brand-red"></i>
-                    <span>Controlpanel.eg@gmail.com</span>
-                </a>
-            </div>
-            <div class="flex items-center gap-4 font-mono font-bold" dir="ltr">
-                <a href="tel:01097409121" class="flex items-center gap-1.5 hover:text-brand-red transition">
-                    <i class="fa-solid fa-phone text-brand-red text-xs"></i>
-                    <span>01097409121</span>
-                </a>
-                <span class="text-slate-600">|</span>
-                <a href="tel:01274523053" class="flex items-center gap-1.5 hover:text-brand-red transition">
-                    <i class="fa-solid fa-phone text-brand-red text-xs"></i>
-                    <span>01274523053</span>
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Sticky Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-brand-slate/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <a href="#" class="flex items-center gap-3 group">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-slate-800 to-slate-950 border border-slate-700 group-hover:border-brand-red transition-all duration-300 flex items-center justify-center shadow-inner">
-                        <svg viewBox="0 0 64 64" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="4" y="4" width="56" height="56" rx="10" stroke="#94A3B8" stroke-width="2" stroke-opacity="0.4"/>
-                            <path d="M4 16H10M54 48H60" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round"/>
-                            <path d="M30 20H19C16.2386 20 14 22.2386 14 25V39C14 41.7614 16.2386 44 19 44H30" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="square"/>
-                            <path d="M36 20H45C47.7614 20 50 22.2386 50 25V27.5C50 29.7 48.4 31.5 46.3 31.9C48.7 32.3 50.5 34.3 50.5 36.8V39C50.5 41.7614 48.2614 44 45.5 44H36V20Z" stroke="#DC2626" stroke-width="4.5" stroke-linejoin="miter"/>
-                            <line x1="36" y1="32" x2="46.5" y2="32" stroke="#DC2626" stroke-width="4"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="text-white font-extrabold text-lg sm:text-xl tracking-tight">كنترول بانل</span>
-                            <span class="hidden md:inline-block text-xs font-mono font-bold px-2 py-0.5 rounded bg-brand-red/20 text-brand-red border border-brand-red/30">CB</span>
-                        </div>
-                        <p class="text-slate-400 text-xs font-en tracking-wider uppercase">Control Panel Manufacturing</p>
-                    </div>
-                </a>
-
-                <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-slate-300 no-print">
-                    <a href="#about" class="hover:text-white transition">من نحن</a>
-                    <a href="#specialties" class="hover:text-white transition">تخصصاتنا الهندسية</a>
-                    <a href="#portfolio" class="hover:text-white transition">سابقة الأعمال</a>
-                    <a href="#quality" class="hover:text-white transition">معايير الجودة</a>
-                    <a href="#contact" class="hover:text-white transition">تواصل معنا</a>
-                </nav>
-
-                <div class="flex items-center gap-2.5 no-print">
-                    <button onclick="window.print()" type="button" title="طباعة أو حفظ البورتفوليو كملف PDF" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition cursor-pointer">
-                        <i class="fa-solid fa-file-pdf text-brand-red"></i>
-                        <span>حفظ PDF</span>
-                    </button>
-                    <a href="#contact" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-red hover:bg-brand-redDark text-white text-xs sm:text-sm font-bold shadow-lg shadow-brand-red/25 transition">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>اطلب مقايسة</span>
-                    </a>
-                    <button id="mobileMenuBtn" type="button" class="lg:hidden p-2.5 rounded-xl bg-slate-800 text-slate-200 hover:text-white border border-slate-700" aria-label="القائمة">
-                        <i class="fa-solid fa-bars text-lg"></i>
-                    </button>
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-slate-950/95 backdrop-blur border-b border-slate-800 text-white">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-brand-red flex items-center justify-center font-en font-black text-xl tracking-tight text-white shadow-lg shadow-rose-600/30">
+                    CP
                 </div>
-            </div>
+                <div>
+                    <div class="font-en font-extrabold text-lg leading-none tracking-wide">CONTROL PANEL</div>
+                    <div class="text-xs text-slate-400 mt-0.5">لتصنيع وتجميع لوحات التحكم والباور</div>
+                </div>
+            </a>
 
-            <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-800 space-y-2 no-print">
-                <a href="#about" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white font-bold text-sm">من نحن</a>
-                <a href="#specialties" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white font-bold text-sm">تخصصاتنا الهندسية</a>
-                <a href="#portfolio" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white font-bold text-sm">سابقة الأعمال</a>
-                <a href="#quality" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white font-bold text-sm">معايير الجودة</a>
-                <a href="#contact" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white font-bold text-sm">تواصل معنا</a>
-                <button onclick="window.print()" type="button" class="w-full text-right px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 font-bold text-sm flex items-center gap-2">
-                    <i class="fa-solid fa-file-pdf text-brand-red"></i>
-                    <span>طباعة / حفظ الملف كـ PDF</span>
-                </button>
-            </div>
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-300">
+                <a href="#services" class="hover:text-white transition">خدماتنا</a>
+                <a href="#projects" class="hover:text-white transition">سابقة الأعمال</a>
+                <a href="#workflow" class="hover:text-white transition">خطوات التنفيذ</a>
+                <a href="#contact" class="hover:text-white transition">تواصل معنا</a>
+            </nav>
+
+            <a href="https://wa.me/201097409121" target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-lg shadow-emerald-600/20">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>اطلب تسعير</span>
+            </a>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="blueprint-bg relative overflow-hidden py-16 sm:py-24 border-b border-slate-800">
-        <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-red/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid lg:grid-cols-12 gap-10 items-center">
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-slate-200 text-xs sm:text-sm font-bold">
-                        <span class="w-2.5 h-2.5 rounded-full bg-brand-red"></span>
-                        <span>الملف التعريفي وسابقة الأعمال المعتمدة | Company Portfolio</span>
-                    </div>
-
-                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
-                        شركة <span class="text-brand-red">كنترول بانل</span> لتصنيع وتجميع لوحات التحكم والقوى الكهربائية
-                    </h1>
-
-                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-                        نقدم حلولاً هندسية متكاملة في تصميم وتصنيع وتجميع لوحات التحكم الصناعي، ولوحات طلمبات الإطفاء (Fire Pump Controllers)، ولوحات التوزيع والتحويل الأوتوماتيكي (ATS &amp; MDB) بأعلى معايير الدقة والأمان والاعتمادية.
-                    </p>
-
-                    <div class="flex flex-wrap items-center gap-4 pt-2 no-print">
-                        <a href="#portfolio" class="px-6 py-3.5 rounded-xl bg-brand-red hover:bg-brand-redDark text-white font-bold text-sm sm:text-base shadow-lg shadow-brand-red/30 transition flex items-center gap-2">
-                            <span>استعرض سابقة الأعمال</span>
-                            <i class="fa-solid fa-arrow-left"></i>
-                        </a>
-                        <a href="https://wa.me/201097409121?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B4%D8%B1%D9%83%D8%A9%20%D9%83%D9%86%D8%AA%D8%B1%D9%88%D9%84%20%D8%A8%D8%A7%D9%86%D9%84%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%B5%D9%86%D9%8A%D8%B9%20%D9%84%D9%88%D8%AD%D8%A9%20%D8%AA%D8%AD%D9%83%D9%85" target="_blank" rel="noopener" class="px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold text-sm sm:text-base transition flex items-center gap-2">
-                            <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
-                            <span>واتساب مباشر: 01097409121</span>
-                        </a>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-6 border-t border-slate-800/80">
-                        <div class="bg-slate-900/70 p-3.5 rounded-xl border border-slate-800">
-                            <div class="text-brand-red font-mono font-bold text-lg sm:text-xl">100% FAT</div>
-                            <div class="text-slate-300 text-xs sm:text-sm font-semibold mt-0.5">اختبار كامل قبل التسليم</div>
-                        </div>
-                        <div class="bg-slate-900/70 p-3.5 rounded-xl border border-slate-800">
-                            <div class="text-white font-mono font-bold text-lg sm:text-xl">NFPA / IEC</div>
-                            <div class="text-slate-300 text-xs sm:text-sm font-semibold mt-0.5">مطابقة المواصفات القياسية</div>
-                        </div>
-                        <div class="bg-slate-900/70 p-3.5 rounded-xl border border-slate-800">
-                            <div class="text-emerald-400 font-mono font-bold text-lg sm:text-xl">CAD / 2D</div>
-                            <div class="text-slate-300 text-xs sm:text-sm font-semibold mt-0.5">مخططات هندسية معتمدة</div>
-                        </div>
-                    </div>
+    <section class="relative bg-brand-dark text-white overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(225,29,72,0.18),_transparent_45%)]"></div>
+        <div class="max-w-6xl mx-auto px-4 py-16 md:py-24 relative z-10 grid md:grid-cols-12 gap-10 items-center">
+            <div class="md:col-span-7 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 text-xs font-bold text-rose-400">
+                    <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
+                    تصميم وتجميع حسب المواصفات الفنية والمخططات الهندسية
                 </div>
 
-                <div class="lg:col-span-5">
-                    <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-5 shadow-2xl">
-                        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
-                            <div class="flex items-center gap-2">
-                                <span class="w-3 h-3 rounded-full bg-brand-red"></span>
-                                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
-                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                            </div>
-                            <span class="font-mono text-xs text-slate-400">CB-PANEL-SPEC // REV.2026</span>
-                        </div>
-                        <svg viewBox="0 0 400 280" class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800 p-2" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="25" y="15" width="350" height="250" rx="6" fill="#0F172A" stroke="#475569" stroke-width="2.5"/>
-                            <rect x="40" y="30" width="320" height="16" fill="#1E293B" stroke="#475569" stroke-width="1"/>
-                            <line x1="40" y1="82" x2="360" y2="82" stroke="#94A3B8" stroke-width="3"/>
-                            <rect x="52" y="56" width="58" height="50" rx="3" fill="#1E293B" stroke="#E2E8F0" stroke-width="1.5"/>
-                            <rect x="74" y="70" width="14" height="18" rx="1" fill="#DC2626"/>
-                            <text x="81" y="99" fill="#94A3B8" font-size="7" font-family="monospace" text-anchor="middle">MCCB</text>
-                            <rect x="122" y="62" width="24" height="40" rx="2" fill="#1E293B" stroke="#94A3B8"/>
-                            <rect x="152" y="62" width="24" height="40" rx="2" fill="#1E293B" stroke="#94A3B8"/>
-                            <rect x="182" y="62" width="24" height="40" rx="2" fill="#1E293B" stroke="#94A3B8"/>
-                            <rect x="225" y="56" width="122" height="52" rx="3" fill="#172554" stroke="#3B82F6" stroke-width="1.5"/>
-                            <text x="286" y="86" fill="#93C5FD" font-size="9" font-family="monospace" text-anchor="middle">CTRL / PLC UNIT</text>
-                            <rect x="40" y="122" width="320" height="14" fill="#1E293B" stroke="#475569" stroke-width="1"/>
-                            <line x1="40" y1="175" x2="360" y2="175" stroke="#94A3B8" stroke-width="3"/>
-                            <rect x="58" y="150" width="52" height="48" rx="3" fill="#1E293B" stroke="#CBD5E1"/>
-                            <rect x="124" y="150" width="52" height="48" rx="3" fill="#1E293B" stroke="#CBD5E1"/>
-                            <rect x="190" y="150" width="52" height="48" rx="3" fill="#1E293B" stroke="#CBD5E1"/>
-                            <rect x="256" y="150" width="90" height="48" rx="3" fill="#1E293B" stroke="#DC2626"/>
-                            <text x="301" y="178" fill="#FCA5A5" font-size="8" font-family="monospace" text-anchor="middle">TERMINALS</text>
-                            <rect x="40" y="218" width="320" height="32" rx="3" fill="#1E293B" stroke="#475569"/>
-                            <text x="200" y="238" fill="#E2E8F0" font-size="9" font-family="monospace" text-anchor="middle">FERRULE NUMBERING &amp; FAT VERIFIED</text>
-                        </svg>
+                <h1 class="text-3xl md:text-5xl font-black leading-tight">
+                    شركة <span class="text-brand-red">كنترول بانل</span> لتصنيع لوحات الكهرباء والتحكم الآلي
+                </h1>
+
+                <p class="text-slate-300 text-base md:text-lg leading-relaxed max-w-2xl">
+                    ننفذ لوحات طلمبات الإطفاء، لوحات التحويل الأوتوماتيكي (ATS)، لوحات التوزيع الرئيسية والفرعية، ولوحات التحكم الآلي والـ PLC بأعلى جودة تقفيل وترقيم هندسي دقيق.
+                </p>
+
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <a href="#projects" class="bg-brand-red hover:bg-rose-700 text-white font-bold px-6 py-3.5 rounded-xl transition shadow-lg shadow-rose-600/30">
+                        استعرض سابقة الأعمال
+                    </a>
+                    <a href="tel:01097409121" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold px-6 py-3.5 rounded-xl transition flex items-center gap-2">
+                        <i class="fa-solid fa-phone text-brand-red"></i>
+                        <span class="font-en" dir="ltr">01097409121</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="md:col-span-5">
+                <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-2xl">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                        <span class="text-sm font-bold text-slate-400">تخصصات الورشة</span>
+                        <span class="font-en text-xs font-bold px-2.5 py-1 rounded bg-rose-500/10 text-rose-400">CONTROL • POWER • PLC</span>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-200">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-fire-extinguisher text-brand-red w-5 text-center"></i>
+                            <span>لوحات تحكم طلمبات الحريق (ديزل + كهرباء + جوكي)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-bolt text-brand-red w-5 text-center"></i>
+                            <span>لوحات التوزيع الرئيسية ولوحات التحويل ATS</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-arrows-rotate text-brand-red w-5 text-center"></i>
+                            <span>لوحات تبادل الطلمبات والتكييفات ومنسوب الخزانات</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-microchip text-brand-red w-5 text-center"></i>
+                            <span>لوحات التحكم المبرمج PLC وشاشات التشغيل HMI</span>
+                        </li>
+                    </ul>
+                    <div class="pt-3 border-t border-slate-800 text-xs text-slate-400 flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot text-brand-red"></i>
+                        <span>الوراق - ترعة السواحل، الجيزة</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-14 bg-white border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-3">من نحن</h2>
-            <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-4xl">
-                تتخصص <strong class="text-slate-900">شركة كنترول بانل لتصنيع لوحات التحكم (Control Panel - CB)</strong> في تصميم وتصنيع وتجميع لوحات التحكم الآلي والقوى الكهربائية للمصانع والمنشآت التجارية والمحطات وغرف البيانات، مع الالتزام بدقة التجميع، ترقيم الأسلاك (Ferrule Numbering)، والاختبار الشامل (FAT) قبل التسليم.
-            </p>
+    <!-- Services Section -->
+    <section id="services" class="max-w-6xl mx-auto px-4 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <h2 class="text-2xl md:text-3xl font-black text-slate-900">مجالات التصنيع والتنفيذ</h2>
+            <p class="text-slate-600 mt-2 text-sm md:text-base">حلول متكاملة للمصانع، المباني الإدارية، محطات المياه، وأنظمة مكافحة الحريق</p>
         </div>
-    </section>
 
-    <!-- Specialties Section -->
-    <section id="specialties" class="py-14 bg-slate-50 border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-8">تخصصاتنا الهندسية</h2>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                    <div class="w-11 h-11 rounded-xl bg-red-50 text-brand-red flex items-center justify-center mb-4">
-                        <i class="fa-solid fa-fire-extinguisher text-lg"></i>
-                    </div>
-                    <h3 class="font-black text-slate-900 text-base mb-2">لوحات طلمبات الإطفاء</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">لوحات تحكم طلمبات الحريق الكهربائية والديزل والجوكي مع وحدات الإنذار والمراقبة الكاملة.</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-rose-50 text-brand-red flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-fire-flame-curved"></i>
                 </div>
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                    <div class="w-11 h-11 rounded-xl bg-slate-100 text-brand-navy flex items-center justify-center mb-4">
-                        <i class="fa-solid fa-bolt text-lg"></i>
-                    </div>
-                    <h3 class="font-black text-slate-900 text-base mb-2">التحويل الأوتوماتيكي ATS</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">لوحات الربط التلقائي بين الكهرباء العمومية والمولد بقدرات مختلفة وحماية كاملة ضد سقوط الفازات.</p>
+                <h3 class="font-extrabold text-lg mb-2">طلمبات الإطفاء</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">تصنيع لوحات طلمبات الحريق (الكهرباء، الديزل، والجوكي) بجميع أنظمة الحماية والإنذار وشواحن البطاريات.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-rose-50 text-brand-red flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-plug-circle-bolt"></i>
                 </div>
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                    <div class="w-11 h-11 rounded-xl bg-slate-100 text-brand-navy flex items-center justify-center mb-4">
-                        <i class="fa-solid fa-server text-lg"></i>
-                    </div>
-                    <h3 class="font-black text-slate-900 text-base mb-2">التوزيع الرئيسي MDB / SMDB</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">لوحات توزيع القوى الكهربائية ولوحات تحسين معامل القدرة (APFC) بأبعاد قياسية ومخصصة.</p>
+                <h3 class="font-extrabold text-lg mb-2">التوزيع والـ ATS</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">لوحات التوزيع الرئيسية والفرعية ولوحات التحويل الأوتوماتيكي بين الشبكة والمولد ببارات نحاس معزولة.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-rose-50 text-brand-red flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-sliders"></i>
                 </div>
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                    <div class="w-11 h-11 rounded-xl bg-slate-100 text-brand-navy flex items-center justify-center mb-4">
-                        <i class="fa-solid fa-microchip text-lg"></i>
-                    </div>
-                    <h3 class="font-black text-slate-900 text-base mb-2">التحكم الآلي و PLC</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">لوحات تبادل المضخات 24 ساعة، التحكم في منسوب السوائل، وتبادل تكييفات غرف البيانات.</p>
+                <h3 class="font-extrabold text-lg mb-2">التحكم الآلي</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">لوحات تبادل الطلمبات (24 ساعة)، لوحات التحكم في منسوب السوائل، ولوحات تكييفات غرف السيرفرات.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-rose-50 text-brand-red flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-diagram-project"></i>
                 </div>
+                <h3 class="font-extrabold text-lg mb-2">أنظمة PLC & HMI</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">برمجة وتجميع لوحات خطوط الإنتاج والماكينات باستخدام وحدات PLC وشاشات تحكم ومراقبة دقيقة.</p>
             </div>
         </div>
     </section>
 
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="py-16 bg-white border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+    <!-- Projects Portfolio Section -->
+    <section id="projects" class="bg-slate-100 border-y border-slate-200 py-16">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
                 <div>
-                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900">معرض سابقة الأعمال</h2>
-                    <p class="text-slate-600 text-sm mt-1">اختر الفئة أو اطلب لوحة مماثلة مباشرة عبر واتساب</p>
+                    <h2 class="text-2xl md:text-3xl font-black text-slate-900">سابقة الأعمال والنماذج المنفذة</h2>
+                    <p class="text-slate-600 mt-1 text-sm md:text-base">صور حقيقية من أعمال التصنيع والتجميع داخل ورشة كنترول بانل</p>
                 </div>
-                <div id="filterButtons" class="flex flex-wrap gap-2 no-print">
-                    <button data-filter="all" type="button" class="filter-btn px-4 py-2 rounded-xl bg-brand-navy text-white text-xs sm:text-sm font-bold cursor-pointer">الكل</button>
-                    <button data-filter="fire" type="button" class="filter-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer">طلمبات الإطفاء</button>
-                    <button data-filter="power" type="button" class="filter-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer">التوزيع والـ ATS</button>
-                    <button data-filter="control" type="button" class="filter-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer">التحكم الآلي</button>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="filter-buttons">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-brand-red text-white transition">الكل</button>
+                    <button data-filter="fire" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">طلمبات الإطفاء</button>
+                    <button data-filter="power" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">التوزيع والـ ATS</button>
+                    <button data-filter="control" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">التحكم الآلي</button>
                 </div>
             </div>
 
-            <div id="projectsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <!-- Projects Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid"></div>
         </div>
     </section>
 
-    <!-- Quality Section -->
-    <section id="quality" class="py-14 bg-slate-50 border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-6">مراحل التصنيع وضمان الجودة</h2>
-            <div class="grid md:grid-cols-3 gap-5">
-                <div class="bg-white p-6 rounded-2xl border border-slate-200">
-                    <span class="font-mono text-xs font-bold text-brand-red">STEP 01</span>
-                    <h3 class="font-black text-slate-900 text-base mt-1 mb-2">التصميم الهندسي والمخططات</h3>
-                    <p class="text-slate-600 text-sm">إعداد رسومات التوزيع الداخلي (Arrangement Drawings) ومخططات الكنترول بدقة قبل البدء.</p>
-                </div>
-                <div class="bg-white p-6 rounded-2xl border border-slate-200">
-                    <span class="font-mono text-xs font-bold text-brand-red">STEP 02</span>
-                    <h3 class="font-black text-slate-900 text-base mt-1 mb-2">التجميع الاحترافي والترقيم</h3>
-                    <p class="text-slate-600 text-sm">استخدام مكونات أصلية ومجاري كابلات منظمة مع ترقيم كافة أطراف الأسلاك (Ferrule Numbering).</p>
-                </div>
-                <div class="bg-white p-6 rounded-2xl border border-slate-200">
-                    <span class="font-mono text-xs font-bold text-brand-red">STEP 03</span>
-                    <h3 class="font-black text-slate-900 text-base mt-1 mb-2">الاختبار الشامل قبل التسليم</h3>
-                    <p class="text-slate-600 text-sm">اختبار دوائر القوى والتحكم والحماية وأجهزة الإنذار بالكامل لضمان الجاهزية الفورية في الموقع.</p>
-                </div>
-            </div>
+    <!-- Workflow Section -->
+    <section id="workflow" class="max-w-6xl mx-auto px-4 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <h2 class="text-2xl md:text-3xl font-black text-slate-900">خطوات تنفيذ اللوحة</h2>
+            <p class="text-slate-600 mt-2 text-sm md:text-base">نلتزم بمعايير السلامة والدقة الهندسية من استلام المواصفات وحتى التسليم</p>
         </div>
-    </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-16 bg-brand-slate text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 items-center">
-            <div>
-                <h2 class="text-2xl sm:text-3xl font-black mb-3">اطلب مقايسة أو لوحة مخصصة</h2>
-                <p class="text-slate-300 text-sm sm:text-base mb-5">تواصل مباشرة مع فريق شركة كنترول بانل لتصنيع لوحات التحكم (Control Panel - CB).</p>
-                <div class="space-y-2.5 text-sm text-slate-200 font-mono">
-                    <div>
-                        <i class="fa-solid fa-phone text-brand-red ml-2"></i>
-                        <a href="tel:01097409121" class="hover:text-brand-red transition">01097409121</a>
-                        <span class="mx-1 text-slate-500">/</span>
-                        <a href="tel:01274523053" class="hover:text-brand-red transition">01274523053</a>
-                    </div>
-                    <div class="font-en">
-                        <i class="fa-solid fa-envelope text-brand-red ml-2"></i>
-                        <a href="mailto:Controlpanel.eg@gmail.com" class="hover:text-brand-red transition">Controlpanel.eg@gmail.com</a>
-                    </div>
-                    <div class="font-sans">
-                        <i class="fa-solid fa-location-dot text-brand-red ml-2"></i>
-                        <span>الوراق - ترعة السواحل</span>
-                    </div>
-                </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                <span class="font-en text-xs font-black text-brand-red bg-rose-50 px-2.5 py-1 rounded-lg">01</span>
+                <h3 class="font-extrabold text-base mt-3 mb-1.5">المعاينة والدراسة الفنية</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">مراجعة الأحمال والمخططات وتحديد المكونات المناسبة والأبعاد المثالية للصاج.</p>
             </div>
-            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 no-print">
-                <input id="quotePanel" type="text" placeholder="نوع اللوحة والأبعاد (مثال: لوحة إطفاء أو 100×80 سم)" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm">
-                <input id="quoteNotes" type="text" placeholder="ملاحظات إضافية (أمبير، فولت، عدد طلمبات...)" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm">
-                <div class="grid sm:grid-cols-2 gap-3">
-                    <button onclick="sendQuoteWhatsApp('201097409121')" type="button" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm cursor-pointer">
-                        <i class="fa-brands fa-whatsapp ml-1.5 text-base"></i>واتساب 01097409121
-                    </button>
-                    <button onclick="sendQuoteWhatsApp('201274523053')" type="button" class="w-full py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs sm:text-sm cursor-pointer">
-                        <i class="fa-brands fa-whatsapp text-emerald-400 ml-1.5 text-base"></i>واتساب 01274523053
-                    </button>
-                </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                <span class="font-en text-xs font-black text-brand-red bg-rose-50 px-2.5 py-1 rounded-lg">02</span>
+                <h3 class="font-extrabold text-base mt-3 mb-1.5">تجهيز الصاج والبارات</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">تقطيع وتجهيز الأبواب والعدادات ولمبات البيان وبارات النحاس المعزولة.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                <span class="font-en text-xs font-black text-brand-red bg-rose-50 px-2.5 py-1 rounded-lg">03</span>
+                <h3 class="font-extrabold text-base mt-3 mb-1.5">التجميع والترقيم</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">توصيل دوائر الباور والكنترول داخل مجاري الكابلات مع ترقيم جميع الأطراف لسهولة الصيانة.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200">
+                <span class="font-en text-xs font-black text-brand-red bg-rose-50 px-2.5 py-1 rounded-lg">04</span>
+                <h3 class="font-extrabold text-base mt-3 mb-1.5">الاختبار والتسليم</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">اختبار التشغيل الكامل والحماية تحت الجهد قبل تسليم اللوحة للعميل.</p>
             </div>
         </div>
     </section>
 
-    <footer class="bg-brand-navy border-t border-slate-800 py-6 px-4 text-center text-xs text-slate-400">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-            <div>شركة كنترول بانل لتصنيع لوحات التحكم | Control Panel (CB)</div>
-            <div class="font-en">Controlpanel.eg@gmail.com | 01097409121 - 01274523053</div>
+    <!-- Contact & Footer -->
+    <footer id="contact" class="bg-brand-dark text-white pt-16 pb-8">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-10 pb-12 border-b border-slate-800 items-center">
+                <div class="space-y-4">
+                    <div class="inline-flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-brand-red flex items-center justify-center font-en font-black text-xl">CP</div>
+                        <div>
+                            <div class="font-en font-extrabold text-xl">CONTROL PANEL</div>
+                            <div class="text-xs text-slate-400">شركة كنترول بانل لتصنيع لوحات التحكم</div>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed max-w-md">
+                        جاهزون لاستقبال طلبات التصنيع والمقايسات الفنية وتنفيذ اللوحات الخاصة بأسرع وقت وأعلى جودة.
+                    </p>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+                    <h3 class="font-extrabold text-lg">بيانات التواصل المباشر</h3>
+                    <div class="space-y-3 text-sm">
+                        <a href="tel:01097409121" class="flex items-center gap-3 text-slate-200 hover:text-brand-red transition">
+                            <i class="fa-solid fa-phone text-brand-red w-5 text-center"></i>
+                            <span class="font-en font-bold" dir="ltr">01097409121</span>
+                        </a>
+                        <a href="tel:01274523053" class="flex items-center gap-3 text-slate-200 hover:text-brand-red transition">
+                            <i class="fa-solid fa-phone text-brand-red w-5 text-center"></i>
+                            <span class="font-en font-bold" dir="ltr">01274523053</span>
+                        </a>
+                        <a href="mailto:controlpanel.eg@gmail.com" class="flex items-center gap-3 text-slate-200 hover:text-brand-red transition">
+                            <i class="fa-solid fa-envelope text-brand-red w-5 text-center"></i>
+                            <span class="font-en">controlpanel.eg@gmail.com</span>
+                        </a>
+                        <div class="flex items-center gap-3 text-slate-300">
+                            <i class="fa-solid fa-location-dot text-brand-red w-5 text-center"></i>
+                            <span>الوراق - ترعة السواحل، الجيزة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs text-slate-500">
+                © 2026 <span class="font-en font-bold text-slate-400">CONTROL PANEL</span> - جميع الحقوق محفوظة
+            </div>
         </div>
     </footer>
+
+    <!-- Image Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black/90 hidden items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="max-w-3xl w-full relative" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute -top-10 left-0 text-white hover:text-brand-red text-2xl font-bold">&times; إغلاق</button>
+            <img id="lightbox-img" src="" alt="" class="w-full max-h-[82vh] object-contain rounded-2xl border border-slate-700 bg-slate-900">
+            <p id="lightbox-caption" class="text-center text-white font-bold mt-3 text-sm"></p>
+        </div>
+    </div>
 
     <script>
         const projects = [
             {
                 category: 'fire',
                 categoryLabel: 'طلمبات الإطفاء',
-                title: 'لوحة تحكم طلمبات إطفاء (ديزل + كهرباء + جوكي)',
-                dims: 'مقاس مخصص',
-                specs: 'تشغيل يدوي/أوتوماتيكي، وحدة تحكم ديزل بشاحن بطاريات، قواطع حماية ولمبات إنذار.'
+                title: 'لوحات تحكم طلمبات إطفاء (كهرباء + ديزل + جوكي)',
+                dims: 'مقاسات متعددة',
+                image: 'images/fire-pump.jpg',
+                specs: 'تشغيل يدوي/أوتوماتيكي، عدادات ديجيتال، قواطع حماية، ولمبات بيان وإنذار كاملة.'
+            },
+            {
+                category: 'power',
+                categoryLabel: 'التوزيع والـ ATS',
+                title: 'لوحة توزيع رئيسية ببارات نحاس معزولة',
+                dims: '100×80 سم',
+                image: 'images/main-panel.jpg',
+                specs: 'توزيع أحمال متوازن، بارات نحاس ألوان الفازات، قواطع حماية أصلية، وتقفيل داخلي محكم.'
+            },
+            {
+                category: 'control',
+                categoryLabel: 'التحكم الآلي',
+                title: 'لوحة تبادل طلمبتين مياه (24 ساعة)',
+                dims: '50×40 سم',
+                image: 'images/water-pumps.jpg',
+                specs: 'تبادل زمني أوتوماتيكي لطلمبتين، حماية أوفرلود مستقلة، سلكتور يدوي/أوتوماتيك، ومفاتيح تشغيل.'
+            },
+            {
+                category: 'control',
+                categoryLabel: 'التحكم الآلي',
+                title: 'لوحة تحكم في منسوب المياه والخزانات',
+                dims: '40×30 سم',
+                image: 'images/level-control.jpg',
+                specs: 'تحكم أوتوماتيكي في التشغيل والإيقاف حسب منسوب الخزان مع حماية كاملة للمضخة ولمبات بيان.'
             },
             {
                 category: 'power',
@@ -389,82 +316,70 @@
             {
                 category: 'control',
                 categoryLabel: 'التحكم الآلي',
-                title: 'لوحة تبادل طلمبتين مياه (24 ساعة)',
-                dims: '50×40 سم',
-                specs: 'تبادل تلقائي لطلمبتين 3 حصان 220 فولت، حماية أوفرلود مستقلة، سلكتور يدوي/أوتوماتيك.'
-            },
-            {
-                category: 'control',
-                categoryLabel: 'التحكم الآلي',
                 title: 'لوحة تحكم وتبادل تكييفات غرف البيانات (Data Room)',
                 dims: '50×40 سم',
                 specs: 'تبادل زمني أوتوماتيكي بين جهازي تكييف مع تشغيل الطوارئ عند ارتفاع الحرارة.'
-            },
-            {
-                category: 'power',
-                categoryLabel: 'التوزيع والـ ATS',
-                title: 'لوحة توزيع رئيسية ولوحة تحكم مخصصة',
-                dims: '120×80 سم',
-                specs: 'تجميع مكونات أصلية بترتيب هندسي داخل مجاري كابلات وترقيم جميع الأطراف.'
-            },
-            {
-                category: 'control',
-                categoryLabel: 'التحكم الآلي',
-                title: 'لوحة تحكم في منسوب السوائل والخزانات',
-                dims: '40×30 سم',
-                specs: 'تحكم أوتوماتيكي في التشغيل والإيقاف حسب منسوب الخزان مع حماية كاملة للمضخة.'
             }
         ];
 
-        let activeFilter = 'all';
+        const grid = document.getElementById('projects-grid');
+        const buttons = document.querySelectorAll('.filter-btn');
 
-        function renderProjects() {
-            const grid = document.getElementById('projectsGrid');
-            const list = projects.filter(p => activeFilter === 'all' || p.category === activeFilter);
-            grid.innerHTML = list.map(p => `
-                <article class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="h-44 bg-slate-900 flex items-center justify-center overflow-hidden relative">
-                            <div class="text-slate-400 text-center p-4">
-                                <i class="fa-solid fa-bolt text-3xl text-brand-red mb-2"></i>
-                                <div class="text-xs font-mono">${p.dims}</div>
-                            </div>
-                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950/80 text-white text-xs font-bold">${p.categoryLabel}</span>
+        function renderProjects(filter = 'all') {
+            const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+            grid.innerHTML = filtered.map(p => `
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+                    <div class="h-64 bg-slate-900 flex items-center justify-center overflow-hidden relative ${p.image ? 'cursor-pointer group' : ''}"
+                         ${p.image ? `onclick="openLightbox('${p.image}', '${p.title}')"` : ''}>
+                        ${p.image
+                            ? `<img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">`
+                            : ''
+                        }
+                        <div class="text-slate-400 text-center p-4 flex-col items-center justify-center" style="${p.image ? 'display:none;' : 'display:flex;'}">
+                            <i class="fa-solid fa-bolt text-3xl text-brand-red mb-2"></i>
+                            <div class="text-xs font-mono">${p.dims}</div>
                         </div>
-                        <div class="p-5">
-                            <h3 class="font-black text-slate-900 text-base mb-2">${p.title}</h3>
-                            <p class="text-slate-600 text-sm leading-relaxed mb-3">${p.specs}</p>
-                            <div class="text-xs font-mono text-slate-500">الأبعاد: ${p.dims}</div>
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950/85 text-white text-xs font-bold">${p.categoryLabel}</span>
+                        ${p.image ? `<span class="absolute bottom-3 left-3 px-2 py-1 rounded-lg bg-slate-950/75 text-white text-[11px]"><i class="fa-solid fa-magnifying-glass-plus ml-1"></i>تكبير</span>` : ''}
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+                        <div>
+                            <h3 class="font-extrabold text-base text-slate-900">${p.title}</h3>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${p.specs}</p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="text-slate-500">المقاس: <strong class="text-slate-800">${p.dims}</strong></span>
+                            <a href="https://wa.me/201097409121?text=${encodeURIComponent('استفسار بخصوص: ' + p.title)}" target="_blank" rel="noopener"
+                               class="font-bold text-brand-red hover:underline">اطلب مماثل &larr;</a>
                         </div>
                     </div>
-                    <div class="px-5 pb-5 no-print">
-                        <a href="https://wa.me/201097409121?text=${encodeURIComponent('السلام عليكم شركة كنترول بانل، أرغب في طلب لوحة مماثلة لـ: ' + p.title)}" target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-brand-navy hover:bg-slate-800 text-white text-xs font-bold transition">
-                            اطلب لوحة مماثلة
-                        </a>
-                    </div>
-                </article>
+                </div>
             `).join('');
         }
 
-        function sendQuoteWhatsApp(phone) {
-            const panel = document.getElementById('quotePanel').value.trim();
-            const notes = document.getElementById('quoteNotes').value.trim();
-            const msg = `السلام عليكم شركة كنترول بانل، طلب مقايسة:\nاللوحة: ${panel || 'غير محدد'}\nملاحظات: ${notes || 'لا يوجد'}`;
-            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        function openLightbox(src, title) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = title;
+            const lb = document.getElementById('lightbox');
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
         }
 
-        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-            document.getElementById('mobileMenu').classList.toggle('hidden');
-        });
+        function closeLightbox() {
+            const lb = document.getElementById('lightbox');
+            lb.classList.add('hidden');
+            lb.classList.remove('flex');
+        }
 
-        document.querySelectorAll('.filter-btn').forEach(btn => {
+        buttons.forEach(btn => {
             btn.addEventListener('click', () => {
-                activeFilter = btn.getAttribute('data-filter');
-                document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.className = 'filter-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer';
+                buttons.forEach(b => {
+                    b.classList.remove('bg-brand-red', 'text-white');
+                    b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
                 });
-                btn.className = 'filter-btn px-4 py-2 rounded-xl bg-brand-navy text-white text-xs sm:text-sm font-bold cursor-pointer';
-                renderProjects();
+                btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                btn.classList.add('bg-brand-red', 'text-white');
+                renderProjects(btn.dataset.filter);
             });
         });
 

@@ -36,7 +36,13 @@
     "title": "لوحة تحكم في منسوب المياه والخزانات",
     "dims": "40×30 سم",
     "rating": "Level Control",
-    "image": "images/level-control.jpg",
+   "images": [
+  "images/level-control.jpg",
+  "images/jpg.75528.jpeg",
+  "images/jpg.75527.jpeg",
+  "images/jpg.75526.jpeg",
+  "images/jpg.75523.jpeg"
+],
     "specs": "تحكم أوتوماتيكي في التشغيل والإيقاف حسب منسوب الخزان مع حماية كاملة للمضخة ولمبات بيان."
   },
   {

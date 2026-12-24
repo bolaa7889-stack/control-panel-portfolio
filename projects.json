@@ -77,7 +77,7 @@
       "images/plc-filling-open.jpg",
       "images/plc-filling-door.jpg"
     ],
-"specs": "وحدة 1 PLC VEICHI، شاشة 1 HMI VEICHI، 2 قاطع MCB على الباب، 4 ريليهات بقواعد، 4 Terminal blocks، و4 جلاندات كابلات."
+"specs":"وحدة 1 PLC VEICHI، شاشة 1 HMI VEICHI، 2 قاطع MCB على الباب، 4 ريليهات بقواعد، 4 Terminal blocks، و4 جلاندات كابلات."
   },
 {
   "category": "control",

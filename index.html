@@ -564,7 +564,78 @@
                 renderProjects(btn.dataset.filter);
             });
         });
+const cardImgIndex = {};
+        let lightboxState = { idx: null, imgs: [], pos: 0, title: '' };
 
+        function getProjectImages(p) {
+            if (!p) return [];
+            return Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : []);
+        }
+
+        function syncCardView(idx, pos) {
+            const p = projects[idx];
+            const imgs = getProjectImages(p);
+            if (!imgs.length) return;
+            cardImgIndex[idx] = pos;
+            const el = document.getElementById(`card-img-${idx}`);
+            if (el) el.src = imgs[pos];
+            const counter = document.getElementById(`card-counter-${idx}`);
+            if (counter) counter.textContent = `${pos + 1}/${imgs.length}`;
+        }
+
+        function swapCardImg(idx, dir) {
+            const imgs = getProjectImages(projects[idx]);
+            if (imgs.length < 2) return;
+            const cur = cardImgIndex[idx] || 0;
+            const next = (cur + dir + imgs.length) % imgs.length;
+            syncCardView(idx, next);
+        }
+
+        function openLightbox(idx, title = '') {
+            const p = projects[idx];
+            const imgs = getProjectImages(p);
+            const pos = cardImgIndex[idx] || 0;
+            lightboxState = { idx, imgs, pos, title: title || p?.title || '' };
+
+            const modal = document.getElementById('lightbox-modal');
+            const imgEl = document.getElementById('lightbox-img');
+            const titleEl = document.getElementById('lightbox-title');
+            const counterEl = document.getElementById('lightbox-counter');
+            const prevBtn = document.getElementById('lightbox-prev');
+            const nextBtn = document.getElementById('lightbox-next');
+
+            if (imgEl) imgEl.src = imgs[pos] || '';
+            if (titleEl) titleEl.textContent = lightboxState.title;
+
+            const hasMulti = imgs.length > 1;
+            if (counterEl) {
+                counterEl.textContent = `${pos + 1}/${imgs.length}`;
+                counterEl.classList.toggle('hidden', !hasMulti);
+            }
+            if (prevBtn) prevBtn.classList.toggle('hidden', !hasMulti);
+            if (nextBtn) nextBtn.classList.toggle('hidden', !hasMulti);
+
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function swapLightboxImg(dir) {
+            const { idx, imgs, pos } = lightboxState;
+            if (imgs.length < 2) return;
+            const next = (pos + dir + imgs.length) % imgs.length;
+            lightboxState.pos = next;
+
+            const imgEl = document.getElementById('lightbox-img');
+            const counterEl = document.getElementById('lightbox-counter');
+            if (imgEl) imgEl.src = imgs[next];
+            if (counterEl) counterEl.textContent = `${next + 1}/${imgs.length}`;
+
+            if (idx !== null) syncCardView(idx, next);
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            if (modal) modal.classList.add('hidden');
+        }
        async function loadProjects() {
             renderProjects();
             try {

@@ -79,4 +79,22 @@
     ],
     "specs": "1 وحدة PLC VEICHI، 1 شاشة HMI VEICHI على الباب، 2 قاطع MCB، 4 ريليهات بقواعد، Terminal blocks سفلية، و4 جلاندات كابلات."
   }
-]
+,
+{
+  "category": "control",
+  "categoryLabel": "التحكم الآلي",
+  "code": "PLC-120X80",
+  "title": "لوحة تحكم PLC",
+  "dims": "120×80 سم",
+  "rating": "PLC + Drives",
+  "images": [
+    "images/75841.jpg",
+    "images/76773.jpg",
+    "images/77427.jpg",
+    "images/77423.jpg",
+    "images/2701.jpg",
+    "images/2399.jpg",
+    "images/77419.jpg"
+  ],
+  "specs": "لوحة تحكم PLC متكاملة مع مخطط التوزيع الداخلي، بارات نحاس، درايفات، وترقيم كامل للكابلات."
+}

@@ -72,14 +72,13 @@
     "title": "لوحة PLC لماكينة تعبئة (VEICHI + HMI)",
     "dims": "40×50 سم",
     "rating": "PLC + HMI",
-    "image": "images/plc-filling-open.jpg",
+    
     "images": [
       "images/plc-filling-open.jpg",
       "images/plc-filling-door.jpg"
     ],
-    "specs": "1 وحدة PLC VEICHI، 1 شاشة HMI VEICHI على الباب، 2 قاطع MCB، 4 ريليهات بقواعد، Terminal blocks سفلية، و4 جلاندات كابلات."
-  }
-,
+"specs": "وحدة 1 PLC VEICHI، شاشة 1 HMI VEICHI، 2 قاطع MCB على الباب، 4 ريليهات بقواعد، 4 Terminal blocks، و4 جلاندات كابلات."
+  },
 {
   "category": "control",
   "categoryLabel": "التحكم الآلي",

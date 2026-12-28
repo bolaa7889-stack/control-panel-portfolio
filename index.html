@@ -335,28 +335,28 @@
                     <p class="text-slate-600 text-sm mt-1">أدخل نوع اللوحة، القدرات، المكونات المطلوبة، وبيانات التواصل لإرسال المقايسة مباشرة عبر واتساب أو البريد الإلكتروني.</p>
                 </div>
 
-                <form id="quote-form" class="grid md:grid-cols-2 gap-5">
+                <form id="quote-form" action="https://formspree.io/f/mljnzlbw" method="POST" class="grid md:grid-cols-2 gap-5">
                     <div>
                         <label for="client-name" class="block text-xs font-extrabold text-slate-700 mb-2">اسم الشركة / العميل</label>
-                        <input id="client-name" type="text" placeholder="مثال: شركة ..."
+                        <input id="client-name" name="client_name" type="text" placeholder="مثال: شركة ..."
                                class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm focus:outline-none focus:bg-white focus:border-brand-red transition">
                     </div>
 
                     <div>
                         <label for="client-email" class="block text-xs font-extrabold text-slate-700 mb-2">البريد الإلكتروني (Email)</label>
-                        <input id="client-email" type="email" dir="ltr" placeholder="name@company.com"
+                        <input id="client-email" name="client_email" type="email" dir="ltr" placeholder="name@company.com"
                                class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm text-right focus:outline-none focus:bg-white focus:border-brand-red transition">
                     </div>
 
                     <div>
                         <label for="client-phone" class="block text-xs font-extrabold text-slate-700 mb-2">رقم التواصل <span class="text-brand-red">*</span></label>
-                        <input id="client-phone" type="tel" required placeholder="010xxxxxxxx"
+                        <input id="client-phone" name="client_phone" type="tel" required placeholder="010xxxxxxxx"
                                class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm focus:outline-none focus:bg-white focus:border-brand-red transition">
                     </div>
 
                     <div>
                         <label for="panel-type" class="block text-xs font-extrabold text-slate-700 mb-2">نوع اللوحة</label>
-                        <select id="panel-type" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm font-semibold focus:outline-none focus:bg-white focus:border-brand-red transition">
+                        <select id="panel-type" name="panel_type" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm font-semibold focus:outline-none focus:bg-white focus:border-brand-red transition">
                             <option value="صاج بدهان أبيض">صاج بدهان أبيض</option>
                             <option value="صاج بدهان بيج">صاج بدهان بيج</option>
                             <option value="صاج بدهان أحمر">صاج بدهان أحمر</option>
@@ -367,19 +367,19 @@
 
                     <div>
                         <label for="panel-rating" class="block text-xs font-extrabold text-slate-700 mb-2">القدرة</label>
-                        <input id="panel-rating" type="text" placeholder="مثال: 400A أو 3×15HP + جوكي 5HP"
+                        <input id="panel-rating" name="panel_rating" type="text" placeholder="مثال: 400A أو 3×15HP + جوكي 5HP"
                                class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm focus:outline-none focus:bg-white focus:border-brand-red transition">
                     </div>
 
                     <div>
                         <label for="panel-dims" class="block text-xs font-extrabold text-slate-700 mb-2">الأبعاد</label>
-                        <input id="panel-dims" type="text" placeholder="مثال: 100×80×30 سم أو حسب المخطط"
+                        <input id="panel-dims" name="panel_dims" type="text" placeholder="مثال: 100×80×30 سم أو حسب المخطط"
                                class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm focus:outline-none focus:bg-white focus:border-brand-red transition">
                     </div>
 
                     <div>
                         <label for="panel-materials" class="block text-xs font-extrabold text-slate-700 mb-2">نوع المكونات</label>
-                        <select id="panel-materials" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm font-semibold focus:outline-none focus:bg-white focus:border-brand-red transition">
+                        <select id="panel-materials" name="panel_materials" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm font-semibold focus:outline-none focus:bg-white focus:border-brand-red transition">
                             <option value="شنايدر (Schneider)">شنايدر (Schneider)</option>
                             <option value="ABB">ABB</option>
                             <option value="سيمنز (Siemens)">سيمنز (Siemens)</option>
@@ -394,13 +394,13 @@
 
                     <div>
                         <label for="panel-qty" class="block text-xs font-extrabold text-slate-700 mb-2">العدد</label>
-                        <input id="panel-qty" type="number" min="1" value="1"
+                        <input id="panel-qty" name="panel_qty" type="number" min="1" value="1"
                                class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm focus:outline-none focus:bg-white focus:border-brand-red transition">
                     </div>
 
                     <div class="md:col-span-2">
                         <label for="panel-notes" class="block text-xs font-extrabold text-slate-700 mb-2">ملاحظات</label>
-                        <textarea id="panel-notes" rows="4" placeholder="درجة الحماية IP، طبيعة التشغيل، أو أي تفاصيل إضافية..."
+                        <textarea id="panel-notes" name="panel_notes" rows="4" placeholder="درجة الحماية IP، طبيعة التشغيل، أو أي تفاصيل إضافية..."
                                   class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm focus:outline-none focus:bg-white focus:border-brand-red transition"></textarea>
                     </div>
 
@@ -465,6 +465,8 @@
     </div>
 
     <script>
+        const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mljnzlbw';
+
         const projects = [
             {
                 category: 'fire',
@@ -710,13 +712,42 @@
             window.open(`https://wa.me/201097409121?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
         });
 
-        document.getElementById('email-quote-btn').addEventListener('click', () => {
+        const emailQuoteBtn = document.getElementById('email-quote-btn');
+        emailQuoteBtn.addEventListener('click', async () => {
             if (!ensurePhone()) return;
-            const msg = buildQuoteMessage();
+
+            const quoteForm = document.getElementById('quote-form');
+            const feedback = document.getElementById('quote-feedback');
             const clientName = document.getElementById('client-name').value.trim() || 'عميل';
-            const subject = encodeURIComponent(`طلب مقايسة لوحة تحكم - ${clientName}`);
-            const body = encodeURIComponent(msg);
-            window.location.href = `mailto:Controlpanel.eg@gmail.com?subject=${subject}&body=${body}`;
+            const originalHtml = emailQuoteBtn.innerHTML;
+
+            const formData = new FormData(quoteForm);
+            formData.set('_subject', `طلب مقايسة لوحة تحكم - ${clientName}`);
+            formData.set('quote_summary', buildQuoteMessage());
+
+            emailQuoteBtn.disabled = true;
+            emailQuoteBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>جاري الإرسال...</span>';
+            feedback.textContent = '';
+
+            try {
+                const res = await fetch(FORMSPREE_ENDPOINT, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (res.ok) {
+                    quoteForm.reset();
+                    feedback.textContent = 'تم إرسال طلب المقايسة بنجاح إلى Controlpanel.eg@gmail.com.';
+                } else {
+                    feedback.textContent = 'تعذر الإرسال عبر Formspree الآن، يمكنك المحاولة مرة أخرى أو الإرسال عبر واتساب.';
+                }
+            } catch {
+                feedback.textContent = 'حدث خطأ في الاتصال بالشبكة، يمكنك المحاولة مرة أخرى أو الإرسال عبر واتساب.';
+            } finally {
+                emailQuoteBtn.disabled = false;
+                emailQuoteBtn.innerHTML = originalHtml;
+            }
         });
 
         document.getElementById('copy-quote-btn').addEventListener('click', async () => {

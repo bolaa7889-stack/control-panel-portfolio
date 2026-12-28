@@ -325,62 +325,81 @@
         </div>
     </section>
 
-    <!-- Light Surface: Quote Request Section -->
+    <!-- Light Surface: Quote Request Section (Updated Fields & Actions Only) -->
     <section id="quote" class="bg-slate-50 text-slate-900 py-16">
         <div class="max-w-7xl mx-auto px-4">
             <div class="bg-white border-2 border-slate-300 rounded-3xl p-6 md:p-10 shadow-lg shadow-slate-200/70">
                 <div class="max-w-2xl mb-8">
                     <div class="font-mono text-xs font-bold text-brand-red mb-1">QUOTE_REQUEST // RFQ</div>
                     <h2 class="text-2xl md:text-3xl font-black text-slate-900">اطلب مقايسة لوحة كهرباء</h2>
-                    <p class="text-slate-600 text-sm mt-1">أدخل نوع اللوحة، القدرات، الخامات المطلوبة، وبيانات التواصل لإرسال المقايسة مباشرة عبر واتساب.</p>
+                    <p class="text-slate-600 text-sm mt-1">أدخل نوع اللوحة، القدرات، المكونات المطلوبة، وبيانات التواصل لإرسال المقايسة مباشرة عبر واتساب أو البريد الإلكتروني.</p>
                 </div>
 
                 <form id="quote-form" class="grid md:grid-cols-2 gap-5">
                     <div>
-                        <label class="block text-xs font-extrabold text-slate-700 mb-2">نوع اللوحة</label>
-                        <select id="panel-type" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm font-semibold focus:outline-none focus:bg-white focus:border-brand-red transition">
-                            <option value="لوحة تحكم طلمبات حريق (كهرباء / ديزل / جوكي)">لوحة تحكم طلمبات حريق (كهرباء / ديزل / جوكي)</option>
-                            <option value="لوحة تحويل أوتوماتيكي ATS">لوحة تحويل أوتوماتيكي ATS</option>
-                            <option value="لوحة توزيع رئيسية MDB">لوحة توزيع رئيسية MDB</option>
-                            <option value="لوحة تبادل طلمبات (24 ساعة)">لوحة تبادل طلمبات (24 ساعة)</option>
-                            <option value="لوحة تحكم في منسوب المياه">لوحة تحكم في منسوب المياه</option>
-                            <option value="لوحة تحكم وتبادل تكييفات">لوحة تحكم وتبادل تكييفات</option>
-                            <option value="لوحة PLC / HMI خاصة">لوحة PLC / HMI خاصة</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-extrabold text-slate-700 mb-2">القدرات / التيار (أمبير أو حصان)</label>
-                        <input id="panel-rating" type="text" placeholder="مثال: 400A أو 3×15HP + جوكي 5HP"
+                        <label for="client-name" class="block text-xs font-extrabold text-slate-700 mb-2">اسم الشركة / العميل</label>
+                        <input id="client-name" type="text" placeholder="مثال: شركة ..."
                                class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm focus:outline-none focus:bg-white focus:border-brand-red transition">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-extrabold text-slate-700 mb-2">الأبعاد المطلوبة (سم)</label>
-                        <input id="panel-dims" type="text" placeholder="مثال: 100×80×30 سم أو حسب المخطط"
-                               class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm focus:outline-none focus:bg-white focus:border-brand-red transition">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-extrabold text-slate-700 mb-2">العدد المطلوب / اسم العميل أو الشركة</label>
-                        <input id="client-info" type="text" placeholder="مثال: عدد 2 لوحة - شركة ..."
-                               class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm focus:outline-none focus:bg-white focus:border-brand-red transition">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-extrabold text-slate-700 mb-2">البريد الإلكتروني (Email)</label>
+                        <label for="client-email" class="block text-xs font-extrabold text-slate-700 mb-2">البريد الإلكتروني (Email)</label>
                         <input id="client-email" type="email" dir="ltr" placeholder="name@company.com"
                                class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm text-right focus:outline-none focus:bg-white focus:border-brand-red transition">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-extrabold text-slate-700 mb-2">الخامات المطلوبة وأنواعها</label>
-                        <input id="panel-materials" type="text" placeholder="مثال: قواطع Schneider أو ABB، كابلات السويدي، صاج 2 مم..."
+                        <label for="client-phone" class="block text-xs font-extrabold text-slate-700 mb-2">رقم التواصل <span class="text-brand-red">*</span></label>
+                        <input id="client-phone" type="tel" required placeholder="010xxxxxxxx"
+                               class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm focus:outline-none focus:bg-white focus:border-brand-red transition">
+                    </div>
+
+                    <div>
+                        <label for="panel-type" class="block text-xs font-extrabold text-slate-700 mb-2">نوع اللوحة</label>
+                        <select id="panel-type" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm font-semibold focus:outline-none focus:bg-white focus:border-brand-red transition">
+                            <option value="صاج بدهان أبيض">صاج بدهان أبيض</option>
+                            <option value="صاج بدهان بيج">صاج بدهان بيج</option>
+                            <option value="صاج بدهان أحمر">صاج بدهان أحمر</option>
+                            <option value="صاج بدهان معيّن">صاج بدهان معيّن</option>
+                            <option value="بلاستيك">بلاستيك</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="panel-rating" class="block text-xs font-extrabold text-slate-700 mb-2">القدرة</label>
+                        <input id="panel-rating" type="text" placeholder="مثال: 400A أو 3×15HP + جوكي 5HP"
+                               class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm focus:outline-none focus:bg-white focus:border-brand-red transition">
+                    </div>
+
+                    <div>
+                        <label for="panel-dims" class="block text-xs font-extrabold text-slate-700 mb-2">الأبعاد</label>
+                        <input id="panel-dims" type="text" placeholder="مثال: 100×80×30 سم أو حسب المخطط"
+                               class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm focus:outline-none focus:bg-white focus:border-brand-red transition">
+                    </div>
+
+                    <div>
+                        <label for="panel-materials" class="block text-xs font-extrabold text-slate-700 mb-2">نوع المكونات</label>
+                        <select id="panel-materials" class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm font-semibold focus:outline-none focus:bg-white focus:border-brand-red transition">
+                            <option value="شنايدر (Schneider)">شنايدر (Schneider)</option>
+                            <option value="ABB">ABB</option>
+                            <option value="سيمنز (Siemens)">سيمنز (Siemens)</option>
+                            <option value="هيونداي (Hyundai)">هيونداي (Hyundai)</option>
+                            <option value="LS">LS</option>
+                            <option value="ميتسوبيشي (Mitsubishi)">ميتسوبيشي (Mitsubishi)</option>
+                            <option value="فوجي (Fuji)">فوجي (Fuji)</option>
+                            <option value="داكو (Dako)">داكو (Dako)</option>
+                            <option value="مكونات أخرى">مكونات أخرى</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="panel-qty" class="block text-xs font-extrabold text-slate-700 mb-2">العدد</label>
+                        <input id="panel-qty" type="number" min="1" value="1"
                                class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm focus:outline-none focus:bg-white focus:border-brand-red transition">
                     </div>
 
                     <div class="md:col-span-2">
-                        <label class="block text-xs font-extrabold text-slate-700 mb-2">ملاحظات فنية ومواصفات إضافية</label>
+                        <label for="panel-notes" class="block text-xs font-extrabold text-slate-700 mb-2">ملاحظات</label>
                         <textarea id="panel-notes" rows="4" placeholder="درجة الحماية IP، طبيعة التشغيل، أو أي تفاصيل إضافية..."
                                   class="w-full rounded-xl border border-slate-300 bg-slate-50/70 text-slate-900 px-4 py-3 text-sm focus:outline-none focus:bg-white focus:border-brand-red transition"></textarea>
                     </div>
@@ -390,6 +409,11 @@
                                 class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-extrabold px-6 py-3.5 rounded-xl transition shadow-md shadow-emerald-600/20">
                             <i class="fa-brands fa-whatsapp text-lg"></i>
                             <span>إرسال المقايسة على واتساب</span>
+                        </button>
+                        <button type="button" id="email-quote-btn"
+                                class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-extrabold px-6 py-3.5 rounded-xl transition shadow-sm">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>إرسال المقايسة على الإيميل</span>
                         </button>
                         <button type="button" id="copy-quote-btn"
                                 class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-sm font-bold px-5 py-3.5 rounded-xl transition">
@@ -635,37 +659,64 @@
         }
 
         function prefillQuote(title, dims, rating) {
-            const select = document.getElementById('panel-type');
-            const match = Array.from(select.options).find(opt => title.includes(opt.value.split(' ')[1]) || opt.value === title);
-            if (match) select.value = match.value;
+            const notes = document.getElementById('panel-notes');
+            if (notes && !notes.value.includes(title)) {
+                notes.value = notes.value ? `${notes.value}\nمطلوب مشابه لـ: ${title}` : `مطلوب مشابه لـ: ${title}`;
+            }
             document.getElementById('panel-dims').value = dims;
             document.getElementById('panel-rating').value = rating;
             document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
         }
 
         function buildQuoteMessage() {
+            const clientName = document.getElementById('client-name').value.trim() || 'غير محدد';
+            const email = document.getElementById('client-email').value.trim() || 'غير محدد';
+            const phone = document.getElementById('client-phone').value.trim() || 'غير محدد';
             const type = document.getElementById('panel-type').value;
             const rating = document.getElementById('panel-rating').value.trim() || 'غير محدد';
             const dims = document.getElementById('panel-dims').value.trim() || 'غير محدد';
-            const client = document.getElementById('client-info').value.trim() || 'غير محدد';
-            const email = document.getElementById('client-email').value.trim() || 'غير محدد';
-            const materials = document.getElementById('panel-materials').value.trim() || 'غير محدد';
+            const materials = document.getElementById('panel-materials').value;
+            const qty = document.getElementById('panel-qty').value || '1';
             const notes = document.getElementById('panel-notes').value.trim() || 'لا توجد ملاحظات إضافية';
 
             return `طلب مقايسة - شركة كنترول بانل (Control Panel)
-- نوع اللوحة: ${type}
-- القدرات / التيار: ${rating}
-- الأبعاد المطلوبة: ${dims}
-- العميل / العدد: ${client}
+- اسم الشركة / العميل: ${clientName}
 - البريد الإلكتروني: ${email}
-- الخامات المطلوبة: ${materials}
+- رقم التواصل: ${phone}
+- نوع اللوحة: ${type}
+- القدرة: ${rating}
+- الأبعاد: ${dims}
+- نوع المكونات: ${materials}
+- العدد: ${qty}
 - ملاحظات: ${notes}`;
+        }
+
+        function ensurePhone() {
+            const phoneInput = document.getElementById('client-phone');
+            const feedback = document.getElementById('quote-feedback');
+            if (!phoneInput.value.trim()) {
+                feedback.textContent = 'من فضلك أدخل رقم التواصل أولاً.';
+                phoneInput.focus();
+                return false;
+            }
+            feedback.textContent = '';
+            return true;
         }
 
         document.getElementById('quote-form').addEventListener('submit', (e) => {
             e.preventDefault();
+            if (!ensurePhone()) return;
             const msg = buildQuoteMessage();
             window.open(`https://wa.me/201097409121?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        });
+
+        document.getElementById('email-quote-btn').addEventListener('click', () => {
+            if (!ensurePhone()) return;
+            const msg = buildQuoteMessage();
+            const clientName = document.getElementById('client-name').value.trim() || 'عميل';
+            const subject = encodeURIComponent(`طلب مقايسة لوحة تحكم - ${clientName}`);
+            const body = encodeURIComponent(msg);
+            window.location.href = `mailto:Controlpanel.eg@gmail.com?subject=${subject}&body=${body}`;
         });
 
         document.getElementById('copy-quote-btn').addEventListener('click', async () => {
